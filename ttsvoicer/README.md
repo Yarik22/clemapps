@@ -4,8 +4,8 @@ Text-to-speech app using Piper TTS with multilingual voice support.
 
 ## Requirements
 
-- **Piper TTS binaries** (`piper.exe`, DLLs, `espeak-ng-data/`) in `ttsvoicer/piper/`
-- **Voice model files** (`.onnx` + `.onnx.json`) in `ttsvoicer/models/`
+- **Piper TTS binaries** (`piper.exe`, DLLs, `espeak-ng-data/`) — already in `ttsvoicer/piper/` (tracked by git)
+- **Voice model files** (`.onnx` + `.onnx.json`) — download to `ttsvoicer/models/` (not tracked by git, see below)
 - **ffmpeg** (optional) — for MP3 output instead of WAV
 
 ## Quick Start
@@ -79,7 +79,8 @@ TTSVoicer scans `models/` recursively for all `*.onnx` files that have a matchin
 
 ### Notes
 
-- Model files are large (10–200 MB each). They are **not** tracked by git.
+- **Piper binaries** (`ttsvoicer/piper/`) **are** tracked by git — clone and you're ready.
+- **Voice model files** are large (10–200 MB each). They are **not** tracked — download separately.
 - For the built exe, place models in `plugins/ttsvoicer/models/` alongside the exe.
 - Use `build.py` to copy models automatically during build (configured via `copy_dirs` in `PLUGIN_APPS`).
 - When running from source, models are loaded from `ttsvoicer/models/`.

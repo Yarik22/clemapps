@@ -32,8 +32,7 @@ Pass `--theme dark` or `--theme light` to any app.
 
 - **Python 3.10+**
 - **scrcpy** (for PhoneViewer) — install via `winget install Genymobile.scrcpy`
-- **Piper TTS** (for TTSVoicer) — see `ttsvoicer/README.md`
-- **Voice models** (for TTSVoicer) — see `ttsvoicer/README.md`
+- **Voice models** (for TTSVoicer) — download to `ttsvoicer/models/` (Piper binaries are already included in the repo)
 
 Dependencies listed in `requirements.txt` are installed automatically by `install.py`.
 
