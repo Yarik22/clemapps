@@ -1,6 +1,7 @@
 import os
 import shutil
 import sys
+import webbrowser
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -145,9 +146,11 @@ class TTSVoicerApp(Component):
                     VNode(Label, text="Place them in the ttsvoicer/ folder",
                           font=theme.label_font, fg=theme.neutral, anchor='center',
                           bg=theme.tertiary),
-                    VNode(Label, text="  https://github.com/rhasspy/piper/releases",
-                          font=(theme.font_family, 10), fg=theme.secondary, anchor='center',
-                          bg=theme.tertiary),
+                    VNode(Button, text="  https://github.com/rhasspy/piper/releases",
+                          font=(theme.font_family, 10), fg=theme.secondary,
+                          bg=theme.tertiary, activebackground=theme.tertiary,
+                          cursor='hand2', command=self._open_piper_link,
+                          bd=0, highlightthickness=0),
                 ]),
             ]),
         ])
@@ -164,13 +167,21 @@ class TTSVoicerApp(Component):
                     VNode(Label, text="   models/  (alongside ttsvoicer.exe)",
                           font=(theme.font_family, 10), fg=theme.secondary, anchor='center',
                           bg=theme.tertiary),
-                    VNode(Label, text=("  https://huggingface.co/rhasspy/"
-                                       "piper-voices/tree/main"),
-                          font=(theme.font_family, 10), fg=theme.secondary, anchor='center',
-                          bg=theme.tertiary),
+                    VNode(Button, text=("  https://huggingface.co/rhasspy/"
+                                        "piper-voices/tree/main"),
+                          font=(theme.font_family, 10), fg=theme.secondary,
+                          bg=theme.tertiary, activebackground=theme.tertiary,
+                          cursor='hand2', command=self._open_voice_link,
+                          bd=0, highlightthickness=0),
                 ]),
             ]),
         ])
+
+    def _open_piper_link(self):
+        webbrowser.open("https://github.com/rhasspy/piper/releases")
+
+    def _open_voice_link(self):
+        webbrowser.open("https://huggingface.co/rhasspy/piper-voices/tree/main")
 
     # ── Lifecycle ─────────────────────────────────────────
 
