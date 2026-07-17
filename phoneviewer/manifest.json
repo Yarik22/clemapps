@@ -1,0 +1,6 @@
+{
+    "name": "PhoneViewer",
+    "description": "Stream your Android device screen",
+    "executable": "phoneviewer.exe",
+    "windowed": true
+}

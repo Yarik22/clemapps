@@ -1,0 +1,6 @@
+{
+    "name": "TTSVoicer",
+    "description": "Text-to-speech with Piper TTS",
+    "executable": "ttsvoicer.exe",
+    "windowed": true
+}

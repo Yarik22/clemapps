@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Build artifacts
+dist/
+build/
+*.spec
+
+# Data (per-app local storage)
+data/
+temp/
+
+# Voice models (large binary files — download separately)
+ttsvoicer/models/
+
+# Environment
+.venv/
+.env
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

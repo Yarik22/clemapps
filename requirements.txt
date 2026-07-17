@@ -1,0 +1,4 @@
+clemui>=0.1.0
+pillow>=10.0.0
+pysbd>=0.3.0
+pyinstaller>=6.0

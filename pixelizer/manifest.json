@@ -1,0 +1,6 @@
+{
+    "name": "Pixelizer",
+    "description": "Convert photos to pixel art",
+    "executable": "pixelizer.exe",
+    "windowed": true
+}

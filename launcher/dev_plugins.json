@@ -1,0 +1,20 @@
+{
+    "phoneviewer": {
+        "name": "PhoneViewer",
+        "description": "Stream your Android device screen",
+        "module": "phoneviewer",
+        "paths": ["../phoneviewer", "../clemui"]
+    },
+    "pixelizer": {
+        "name": "Pixelizer",
+        "description": "Convert photos to pixel art",
+        "module": "pixelizer",
+        "paths": ["../pixelizer", "../clemui"]
+    },
+    "ttsvoicer": {
+        "name": "TTSVoicer",
+        "description": "Generate MP3 with voice models and timestamped transcripts",
+        "module": "ttsvoicer",
+        "paths": ["../ttsvoicer", "../clemui"]
+    }
+}
