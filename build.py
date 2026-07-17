@@ -1,5 +1,5 @@
 ﻿"""
-Build all apps and the launcher into dist/launcher/
+Build all apps and the launcher into dist/clemapps/
 
 Usage:
     python build.py                    # full production build (PyInstaller)
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LAUNCHER_DIR = ROOT / 'launcher'
-DIST_DIR = ROOT / 'dist' / 'launcher'
+DIST_DIR = ROOT / 'dist' / 'clemapps'
 PLUGINS_DIR = DIST_DIR / 'plugins'
 
 COMMON_PATHS = [str(ROOT)]
@@ -42,9 +42,6 @@ PLUGIN_APPS = [
         'main': '__main__.py',
         'data': [
             (str(ROOT / 'ttsvoicer' / 'piper'), 'ttsvoicer/piper'),
-        ],
-        'copy_dirs': [
-            ROOT / 'ttsvoicer' / 'models',
         ],
     },
 ]
@@ -97,14 +94,6 @@ def build_plugin(app, dev_mode):
     if exe_src.exists():
         print(f"  OK {name}.exe built ({exe_src.stat().st_size / 1024 / 1024:.1f} MB)")
 
-    for src_dir in app.get('copy_dirs', []):
-        dst_dir = plugin_dir / src_dir.name
-        if src_dir.is_dir():
-            print(f"  Copying {src_dir.name}/...")
-            if dst_dir.exists():
-                shutil.rmtree(dst_dir)
-            shutil.copytree(src_dir, dst_dir)
-
     shutil.rmtree(ROOT / 'build' / name, ignore_errors=True)
 
 
@@ -152,6 +141,11 @@ def main():
 
     for app in PLUGIN_APPS:
         build_plugin(app, dev_mode)
+
+    if not dev_mode:
+        models_dir = PLUGINS_DIR / 'ttsvoicer' / 'models'
+        models_dir.mkdir(parents=True, exist_ok=True)
+        print(f"  OK empty models/ created at plugins/ttsvoicer/models/")
 
     build_launcher(dev_mode)
 

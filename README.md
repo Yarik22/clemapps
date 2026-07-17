@@ -95,10 +95,10 @@ python build.py          # Full production build
 python build.py --dev    # Skip PyInstaller, copy manifests only
 ```
 
-Output goes to `dist/launcher/` with this structure:
+Output goes to `dist/` with this structure:
 
 ```
-dist/launcher/
+dist/clemapps/
 ├── launcher.exe
 ├── plugins/
 │   ├── phoneviewer/
@@ -110,7 +110,7 @@ dist/launcher/
 │   └── ttsvoicer/
 │       ├── manifest.json
 │       ├── ttsvoicer.exe
-│       └── models/       # Copied alongside (not bundled)
+│       └── models/       ← drop .onnx + .onnx.json files here
 ```
 
 ### Rebuilding clemui
@@ -123,7 +123,7 @@ See `ttsvoicer/README.md` for detailed instructions on downloading and organizin
 
 Short version:
 1. Download `.onnx` + `.onnx.json` files from [Piper Voices](https://huggingface.co/rhasspy/piper-voices/tree/main)
-2. Place them in `ttsvoicer/models/{lang}/{locale}/{voice}/{quality}/`
+2. Place them in `plugins/ttsvoicer/models/` (built exe) or `ttsvoicer/models/` (source)
 3. Restart TTSVoicer
 
 ## License

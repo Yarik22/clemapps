@@ -158,8 +158,11 @@ class TTSVoicerApp(Component):
                 VNode(VBox, spacing=6, children=[
                     VNode(Label, text="NO VOICE FILES", font=(theme.font_family, 14, "bold"),
                           fg=theme.neutral, anchor='center', bg=theme.tertiary),
-                    VNode(Label, text="Download .onnx voice files and place in ttsvoicer/models/",
+                    VNode(Label, text="Download .onnx + .onnx.json voice files and place in:",
                           font=theme.label_font, fg=theme.neutral, anchor='center',
+                          bg=theme.tertiary),
+                    VNode(Label, text="   models/  (alongside ttsvoicer.exe)",
+                          font=(theme.font_family, 10), fg=theme.secondary, anchor='center',
                           bg=theme.tertiary),
                     VNode(Label, text=("  https://huggingface.co/rhasspy/"
                                        "piper-voices/tree/main"),

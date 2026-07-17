@@ -31,7 +31,7 @@ jobs:
       - name: Package release
         shell: pwsh
         run: |
-          Compress-Archive -Path dist\launcher\* -DestinationPath clemapps-${{ github.ref_name }}.zip
+          Compress-Archive -Path dist\* -DestinationPath clemapps-${{ github.ref_name }}.zip
 
       - name: Upload release asset
         uses: softprops/action-gh-release@v2

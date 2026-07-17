@@ -62,11 +62,10 @@ Each voice consists of two required files:
 ### Steps to Add a New Voice
 
 1. Download the `.onnx` and `.onnx.json` files for your desired voice
-2. Place them in the correct directory under `ttsvoicer/models/`:
-   ```
-   ttsvoicer/models/{lang}/{locale}/{voice_name}/{quality}/
-   ```
-   Example for `en_US/lessac/medium/`:
+2. Place them in the correct directory under `models/`:
+   - **Source:** `ttsvoicer/models/{lang}/{locale}/{voice_name}/{quality}/`
+   - **Built exe:** `plugins/ttsvoicer/models/{lang}/{locale}/{voice_name}/{quality}/`
+   Example for `en_US/lessac/medium/` (source):
    ```
    ttsvoicer/models/en/en_US/lessac/medium/lessac.onnx
    ttsvoicer/models/en/en_US/lessac/medium/lessac.onnx.json
@@ -81,9 +80,8 @@ TTSVoicer scans `models/` recursively for all `*.onnx` files that have a matchin
 
 - **Piper binaries** (`ttsvoicer/piper/`) **are** tracked by git — clone and you're ready.
 - **Voice model files** are large (10–200 MB each). They are **not** tracked — download separately.
-- For the built exe, place models in `plugins/ttsvoicer/models/` alongside the exe.
-- Use `build.py` to copy models automatically during build (configured via `copy_dirs` in `PLUGIN_APPS`).
-- When running from source, models are loaded from `ttsvoicer/models/`.
+- When running from source, place models in `ttsvoicer/models/`.
+- For the built exe, place models in `plugins/ttsvoicer/models/` (alongside the exe).
 
 ## Segmentation Modes
 
@@ -102,13 +100,13 @@ Gap (ms) inserts silence between segments to produce natural pauses.
 
 ## Build
 
-Models are **not bundled** into the exe (too large). Instead, `build.py` copies the `models/` directory alongside the exe:
+Models are **not bundled** into the exe (too large). Instead, an empty `models/` directory is created alongside the exe for you to fill:
 
 ```
-dist/launcher/plugins/ttsvoicer/
+dist/clemapps/plugins/ttsvoicer/
 ├── manifest.json
 ├── ttsvoicer.exe
-└── models/       # copied alongside
+└── models/       ← drop .onnx + .onnx.json files here
 ```
 
 The piper binaries (`piper.exe`, DLLs, `espeak-ng-data/`) **are** bundled inside the exe via `--add-data`.
